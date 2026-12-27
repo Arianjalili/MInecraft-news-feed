@@ -70,9 +70,7 @@ for k,v in {"title":"Minecraft News","link":"https://www.minecraft.net/en-us","d
 for item in sorted(items.values(),key=lambda x:x["date"],reverse=True)[:30]:
     e=ET.SubElement(channel,"item")
     for k,v in {"title":item["title"],"link":item["url"],"guid":item["url"],"pubDate":item["date"].strftime("%a, %d %b %Y %H:%M:%S GMT"),"description":f'<img src="{html.escape(item["image"],quote=True)}" />'}.items(): ET.SubElement(e,k).text=v
-    ET.SubElement(e,"enclosure",{"url":item["image"],"type":"image/jpeg","length":"0"})
-    ET.SubElement(e,"media:thumbnail",{"url":item["image"]})
-    ET.SubElement(e,"media:content",{"url":item["image"],"medium":"image"})
+    ET.SubElement(e,"enclosure",{"url":item["image"],"type":"image/jpeg","length":"100000"})
 Path("docs").mkdir(exist_ok=True)
 ET.ElementTree(rss).write("docs/minecraft.xml",encoding="utf-8",xml_declaration=True)
 print(f"Published {len(items)} illustrated stories")
